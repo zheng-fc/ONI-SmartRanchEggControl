@@ -14,6 +14,9 @@ A lightweight ranch egg automation suite for *Oxygen Not Included* featuring an 
 
 ## 核心功能（中文）
 
+> **核心优势：告别复杂自动化电路，一根线直连即精准控蛋！**  
+> 无需搭建缓冲门、过滤门、延时电路，也不必折腾繁琐的隔墙外置运输装载器或多级轨道分流逻辑——只需要用一根自动化线简单直连 **「小动物传感器 + 精准拾蛋机械臂」**，即可直接实现牧场内小动物与蛋数量的精确控制与多余蛋自动外运（**零中途扔蛋、零批量多抓**）。
+
 ### 1. 小动物传感器「忽略处于运输状态」开关
 - 选中任意小动物传感器（`LogicCritterCountSensor`）后，在原生侧边栏「计算小动物」「计算蛋」下方直接出现第 3 个独立勾选框：**「忽略处于运输状态」**（默认开启，可按单个传感器随时切换）。
 - 开启后，房间计数自动排除已进入轨道物流的物体：
@@ -37,6 +40,9 @@ A lightweight ranch egg automation suite for *Oxygen Not Included* featuring an 
 ---
 
 ## Features (English)
+
+> **Why This Mod: Zero Complex Automation Circuits Required!**  
+> Say goodbye to buffer/filter gates, timer delays, and tricky cross-door conveyor loader layouts — simply connect a **Critter Sensor + Precision Egg Sweeper** with a single automation wire for exact room population control and automatic excess egg shipping (**no mid-carry drops, no over-fetching**).
 
 ### 1. Critter Sensor — "Ignore In-Transit" Toggle
 - Adds a native 3rd checkbox (**Ignore In-Transit**, enabled by default per sensor) directly below *Count Critters* and *Count Eggs* in the Critter Sensor side screen.
