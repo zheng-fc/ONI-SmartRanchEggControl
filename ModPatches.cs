@@ -29,9 +29,17 @@ namespace SmartCritterSensor
     }
 
     /// <summary>
-    /// 0. 将「精准拾蛋清扫器」注册到「运输」建筑栏（紧跟原版自动清扫器之后）与「固体运输」科技，
-    ///    并为其建造栏、科技树、详情卡与百科提供牧场翠绿（Ranch Emerald）UI 图标。
+    /// 0. 在动画加载阶段克隆并像素级重绘暗夜黑金专属动画 precision_eggsweeper_kanim，
+    ///    并将「精准拾蛋清扫器」注册到「运输」建筑栏（紧跟原版自动清扫器之后）与「固体运输」科技。
     /// </summary>
+    [HarmonyPatch(typeof(KAnimGroupFile), nameof(KAnimGroupFile.MapNamesToAnimFiles))]
+    internal static class Patch_KAnimGroupFile_MapNamesToAnimFiles
+    {
+        private static void Postfix(Dictionary<HashedString, KAnimFile> animTable)
+        {
+            PrecisionEggSweeperAnimBuilder.RegisterCustomKAnim(animTable);
+        }
+    }
     [HarmonyPatch(typeof(GeneratedBuildings), nameof(GeneratedBuildings.LoadGeneratedBuildings))]
     internal static class Patch_GeneratedBuildings_LoadGeneratedBuildings
     {
@@ -71,50 +79,6 @@ namespace SmartCritterSensor
             }
 
             return fallback;
-        }
-    }
-
-    [HarmonyPatch(typeof(BuildingDef), nameof(BuildingDef.GetUISprite))]
-    internal static class Patch_BuildingDef_GetUISprite
-    {
-        private static void Postfix(BuildingDef __instance, ref Sprite __result)
-        {
-            if (__instance != null && __instance.PrefabID == PrecisionEggSweeperConfig.ID && __result != null)
-            {
-                __result = PrecisionEggSweeperVisualTint.GetOrCreateTintedUISprite(__result);
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(Def), nameof(Def.GetUISprite), new[] { typeof(object), typeof(string), typeof(bool) })]
-    internal static class Patch_Def_GetUISprite
-    {
-        private static void Postfix(object item, ref Tuple<Sprite, Color> __result)
-        {
-            if (__result == null || __result.first == null || item == null)
-            {
-                return;
-            }
-
-            bool isEggSweeper = false;
-            if (item is BuildingDef def)
-            {
-                isEggSweeper = def.PrefabID == PrecisionEggSweeperConfig.ID;
-            }
-            else if (item is GameObject go)
-            {
-                KPrefabID kpid = go.GetComponent<KPrefabID>();
-                isEggSweeper = kpid != null && kpid.PrefabTag.Name == PrecisionEggSweeperConfig.ID;
-            }
-
-            if (isEggSweeper)
-            {
-                Sprite tinted = PrecisionEggSweeperVisualTint.GetOrCreateTintedUISprite(__result.first);
-                if (tinted != null && !ReferenceEquals(tinted, __result.first))
-                {
-                    __result = new Tuple<Sprite, Color>(tinted, __result.second);
-                }
-            }
         }
     }
 

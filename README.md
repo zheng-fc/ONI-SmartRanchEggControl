@@ -6,9 +6,9 @@
 > 本 Mod 的代码、配色方案、本地化与文档均由 AI 辅助设计与开发，源码完全开源。  
 > Source / 源码仓库：[https://github.com/zheng-fc/ONI-SmartRanchEggControl](https://github.com/zheng-fc/ONI-SmartRanchEggControl)
 
-为《缺氧》（*Oxygen Not Included*）打造的一套轻量级牧场控蛋自动化套件——提供**小动物传感器忽略在途物流**与全新独立建筑**精准拾蛋清扫器（牧场翠绿配色）**，**100% 不改动原版自动清扫器行为**，原生支持中文与英文双语本地化。
+为《缺氧》（*Oxygen Not Included*）打造的一套轻量级牧场控蛋自动化套件——提供**小动物传感器忽略在途物流**与全新独立建筑**精准拾蛋清扫器（暗夜黑金配色）**，**100% 不改动原版自动清扫器行为**，原生支持中文与英文双语本地化。
 
-A lightweight ranch egg automation suite for *Oxygen Not Included* featuring an **Ignore In-Transit** Critter Sensor option and a standalone **Ranch Emerald Precision Egg Sweeper** building, leaving vanilla Auto-Sweepers 100% untouched with native EN/ZH localization.
+A lightweight ranch egg automation suite for *Oxygen Not Included* featuring an **Ignore In-Transit** Critter Sensor option and a standalone **Obsidian & Gold Precision Egg Sweeper** building, leaving vanilla Auto-Sweepers 100% untouched with native EN/ZH localization.
 
 ---
 
@@ -27,7 +27,7 @@ A lightweight ranch egg automation suite for *Oxygen Not Included* featuring an 
 
 ### 2. 全新独立建筑：精准拾蛋清扫器（`PrecisionEggSweeper`）
 - **建筑栏位置**：「运输」分类，紧跟原版「自动清扫器」之后；**科技解锁**：「固体运输（`SolidTransport`）」。
-- **建筑规格与外观**：3×1、200 kg 精炼金属、120 W 耗电、9×9 抓取范围（半径 4 格）、360° 旋转、支持自动化信号输入；采用 **牧场翠绿（Ranch Emerald）** 永久逐符号 GPU 着色（翡翠绿清扫臂与吸管 + 浅青灰底座 + 暖金色软管与指示灯点缀），覆盖层切换永不掉色，建造预览、在建蓝图、建造栏与科技树图标全同步。
+- **建筑规格与外观**：3×1、200 kg 精炼金属、120 W 耗电、9×9 抓取范围（半径 4 格）、360° 旋转、支持自动化信号输入；采用 **暗夜黑金（Obsidian & Gold）** 运行时像素级去饱和重绘专属动画纹理（深邃中性曜石炭黑三段式底座 + 纯正暖拉丝金属金清扫臂、吸管、软管与指示灯），彻底消除原版冷钢蓝色偏、覆盖层切换永不掉色，建成建筑、活动清扫臂、建造预览、在建蓝图、建造栏、科技树与百科图标全原生同步。
 - **专属机制（原版自动清扫器 100% 不受影响）**：
   - **仅拾取小动物蛋**：自动忽略食物、矿石、煤炭等其他所有固体；
   - **严格单蛋抓取**：每次搬运任务按单枚蛋质量（`MassPerUnit`）精确预订并只抓取 **1 枚蛋**，不再一次性把整个牧场的蛋抓空；
@@ -54,7 +54,7 @@ A lightweight ranch egg automation suite for *Oxygen Not Included* featuring an 
 
 ### 2. New Standalone Building — Precision Egg Sweeper (`PrecisionEggSweeper`)
 - **Build Menu**: *Shipping* (Conveyance) tab right after the vanilla Auto-Sweeper; unlocked with **Solid Transport**.
-- **Specs & Visuals**: 3×1, 200 kg Refined Metal, 120 W, 9×9 reach (range 4), 360° rotation, automation input port; styled in **Ranch Emerald** via overlay-immune per-symbol GPU tinting (`SetSymbolTint`: emerald arm & tube, clean light mint-cyan housing, warm gold wire & light accents) across completed buildings, placement previews, under-construction blueprints, build menu, tech tree, and Codex icons.
+- **Specs & Visuals**: 3×1, 200 kg Refined Metal, 120 W, 9×9 reach (range 4), 360° rotation, automation input port; styled in **Obsidian & Gold** via a runtime pixel-level desaturated & repainted custom KAnim atlas (`precision_eggsweeper_kanim`: neutral obsidian charcoal housing + pure radiant brushed gold arm, tube, hose, and light accents) — completely eliminates steel-blue tint shift, 100% immune to overlay resets, and natively synchronized across the base building, rotating arm, placement preview, under-construction blueprint, build menu, tech tree, and Codex icons.
 - **Behavior (Vanilla Auto-Sweepers 100% Untouched)**:
   - **Eggs Only**: ignores food, ore, coal, and all other solids.
   - **Strictly 1 Egg Per Trip**: reserves and fetches exactly 1 egg (`MassPerUnit`) per chore regardless of room layout.

@@ -5,7 +5,7 @@ namespace SmartCritterSensor
     /// <summary>
     /// 挂载在「精准拾蛋清扫器」上的标识组件：
     /// 维护线程安全的活跃实例注册表，供 SolidTransferArm.AsyncUpdate 等工作线程做 O(1) 判定。
-    /// 外观着色由 PrecisionEggSweeperVisualTint 通过 SetSymbolTint 独立负责。
+    /// 外观直接使用运行时重绘的暗夜黑金专属动画纹理 precision_eggsweeper_kanim（底座、清扫臂与 UI 图标全原生同步）。
     /// </summary>
     public sealed class PrecisionEggSweeper : KMonoBehaviour
     {
