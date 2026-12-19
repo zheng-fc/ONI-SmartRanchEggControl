@@ -1,0 +1,3 @@
+title: "Smart Ranch Egg Control (牧场精准控蛋套件)"
+description: "【Powered by AI / AI 开发制作】牧场精准控蛋套件：1. 小动物传感器新增「忽略处于运输状态」选项，自动忽略运输装载器与轨道上的蛋和小动物（保留机械臂抓取中计数防止中途断电扔蛋），并支持复制设置；2. 新增独立建筑「精准拾蛋机械臂」（暖金色），仅拾取蛋且每次严格抓取 1 枚，送达后零延迟重计，100% 不影响原版自动清扫器。 / Precision ranch egg automation: adds an 'Ignore In-Transit' toggle to the Critter Sensor (ignoring Conveyor Loaders & Rails with 0-delay recount) plus a standalone warm-gold Precision Egg Sweeper that fetches only eggs, strictly 1 at a time, leaving vanilla Auto-Sweepers untouched. 源码 / Source: https://github.com/zheng-fc/ONI-SmartRanchEggControl"
+staticID: "SmartCritterSensor"
