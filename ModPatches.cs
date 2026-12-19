@@ -29,7 +29,8 @@ namespace SmartCritterSensor
     }
 
     /// <summary>
-    /// 0. 将「精准拾蛋机械臂」注册到「运输」建筑栏（紧跟原版自动清扫器之后）与「固体运输」科技。
+    /// 0. 将「精准拾蛋清扫器」注册到「运输」建筑栏（紧跟原版自动清扫器之后）与「固体运输」科技，
+    ///    并为其建造栏、科技树、详情卡与百科提供牧场翠绿（Ranch Emerald）UI 图标。
     /// </summary>
     [HarmonyPatch(typeof(GeneratedBuildings), nameof(GeneratedBuildings.LoadGeneratedBuildings))]
     internal static class Patch_GeneratedBuildings_LoadGeneratedBuildings
@@ -73,6 +74,50 @@ namespace SmartCritterSensor
         }
     }
 
+    [HarmonyPatch(typeof(BuildingDef), nameof(BuildingDef.GetUISprite))]
+    internal static class Patch_BuildingDef_GetUISprite
+    {
+        private static void Postfix(BuildingDef __instance, ref Sprite __result)
+        {
+            if (__instance != null && __instance.PrefabID == PrecisionEggSweeperConfig.ID && __result != null)
+            {
+                __result = PrecisionEggSweeperVisualTint.GetOrCreateTintedUISprite(__result);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Def), nameof(Def.GetUISprite), new[] { typeof(object), typeof(string), typeof(bool) })]
+    internal static class Patch_Def_GetUISprite
+    {
+        private static void Postfix(object item, ref Tuple<Sprite, Color> __result)
+        {
+            if (__result == null || __result.first == null || item == null)
+            {
+                return;
+            }
+
+            bool isEggSweeper = false;
+            if (item is BuildingDef def)
+            {
+                isEggSweeper = def.PrefabID == PrecisionEggSweeperConfig.ID;
+            }
+            else if (item is GameObject go)
+            {
+                KPrefabID kpid = go.GetComponent<KPrefabID>();
+                isEggSweeper = kpid != null && kpid.PrefabTag.Name == PrecisionEggSweeperConfig.ID;
+            }
+
+            if (isEggSweeper)
+            {
+                Sprite tinted = PrecisionEggSweeperVisualTint.GetOrCreateTintedUISprite(__result.first);
+                if (tinted != null && !ReferenceEquals(tinted, __result.first))
+                {
+                    __result = new Tuple<Sprite, Color>(tinted, __result.second);
+                }
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(Db), nameof(Db.Initialize))]
     internal static class Patch_Db_Initialize
     {
@@ -103,7 +148,7 @@ namespace SmartCritterSensor
 
     /// <summary>
     /// 2. 拦截小动物传感器计数逻辑：当「忽略处于运输状态」开启时，排除被运输装载器存储
-    ///    以及正在固体轨道上运输的小动物与蛋（保留机械臂抓取中的计数，避免传感器控制机械臂时中途断电扔蛋）。
+    ///    以及正在固体轨道上运输的小动物与蛋（保留自动清扫器抓取中的计数，避免传感器控制清扫器时中途断电扔蛋）。
     /// </summary>
     [HarmonyPatch(typeof(LogicCritterCountSensor), nameof(LogicCritterCountSensor.Sim200ms))]
     internal static class Patch_LogicCritterCountSensor_Sim200ms
@@ -453,7 +498,7 @@ namespace SmartCritterSensor
     }
 
     /// <summary>
-    /// 5. 精准拾蛋机械臂（PrecisionEggSweeper）专属过滤与单蛋抓取限制：
+    /// 5. 精准拾蛋清扫器（PrecisionEggSweeper）专属过滤与单蛋抓取限制：
     ///    - 只识别与拾取带 GameTags.Egg 标签的小动物蛋，完全忽略其他固体；
     ///    - 每次搬运任务严格只预订并抓取 1 枚蛋（不依赖房间内是否有传感器）；
     ///    - 原版自动清扫器（SolidTransferArm）100% 保持原样不受任何影响。
@@ -568,7 +613,7 @@ namespace SmartCritterSensor
     }
 
     /// <summary>
-    /// 6. 零延迟重新计数：蛋存入运输装载器或精准拾蛋机械臂完成送达时，立刻触发活跃蛋传感器重新计数并更新自动化信号。
+    /// 6. 零延迟重新计数：蛋存入运输装载器或精准拾蛋清扫器完成送达时，立刻触发活跃蛋传感器重新计数并更新自动化信号。
     /// </summary>
     [HarmonyPatch(typeof(Storage), nameof(Storage.Store))]
     internal static class Patch_Storage_Store

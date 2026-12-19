@@ -7,15 +7,15 @@ msgstr ""
 
 msgctxt "SmartCritterSensor.STRINGS.BUILDINGS.PREFABS.PRECISIONEGGSWEEPER.NAME"
 msgid "<link=\"PRECISIONEGGSWEEPER\">Precision Egg Sweeper</link>"
-msgstr "<link=\"PRECISIONEGGSWEEPER\">精准拾蛋机械臂</link>"
+msgstr "<link=\"PRECISIONEGGSWEEPER\">精准拾蛋清扫器</link>"
 
 msgctxt "SmartCritterSensor.STRINGS.BUILDINGS.PREFABS.PRECISIONEGGSWEEPER.DESC"
 msgid "A specialized Auto-Sweeper designed for ranches that only detects and transports critter eggs, strictly picking up one egg per trip."
-msgstr "专为养殖场设计的特化型自动清扫器，只识别并搬运小动物蛋，每次严格抓取 1 枚。"
+msgstr "专为牧场设计的特化型自动清扫器，只识别并搬运小动物蛋，每次严格抓取 1 枚。"
 
 msgctxt "SmartCritterSensor.STRINGS.BUILDINGS.PREFABS.PRECISIONEGGSWEEPER.EFFECT"
 msgid "Picks up only critter eggs (ignoring food, ore, and all other solids), strictly carrying 1 egg per trip.\n\nPairs seamlessly with a Critter Sensor set to Ignore In-Transit to remove only excess eggs without affecting vanilla Auto-Sweepers."
-msgstr "仅拾取小动物蛋（自动忽略食物、矿石等其他所有固体），每次搬运严格只抓取 1 枚蛋。\n\n与开启「忽略处于运输状态」的小动物传感器配合使用时，可精准移走多余的蛋而不影响原版自动清扫器。"
+msgstr "仅拾取小动物蛋（自动忽略食物、矿石等其他所有固体），每次搬运严格只抓取 1 枚蛋。\n\n搭配开启「忽略处于运输状态」的小动物传感器使用时，无需复杂自动化电路即可精准移走多余的蛋，完全不影响原版自动清扫器。"
 
 msgctxt "SmartCritterSensor.STRINGS.UI.UISIDESCREENS.SMART_CRITTER_SENSOR.IGNORE_IN_TRANSIT_LABEL"
 msgid "Ignore In-Transit"
@@ -23,4 +23,4 @@ msgstr "忽略处于运输状态"
 
 msgctxt "SmartCritterSensor.STRINGS.UI.UISIDESCREENS.SMART_CRITTER_SENSOR.IGNORE_IN_TRANSIT_TOOLTIP"
 msgid "When enabled, room count automatically ignores items already in conveyor transit:\n• Stored inside a Conveyor Loader\n• Moving along Conveyor Rails\n(Items currently carried by an Auto-Sweeper are still counted so sensor-controlled sweepers won't lose power and drop items mid-carry.)\n\nPairs with the Precision Egg Sweeper to fetch strictly 1 egg at a time and recount immediately on delivery, without affecting vanilla Auto-Sweepers."
-msgstr "开启后，房间计数将自动忽略已进入轨道物流的物体：\n• 被运输装载器存储中\n• 正在运输轨道上移动中\n（被机械臂抓取中仍保持计数，避免传感器控制机械臂时中途断电扔下物品）\n\n配合「精准拾蛋机械臂」使用时，每次仅抓取 1 枚蛋并在送达后立即重新计数，可精准移走多余的蛋，同时完全不影响原版自动清扫器。"
+msgstr "开启后，房间计数将自动忽略已进入轨道物流的物体：\n• 被运输装载器存储中\n• 正在运输轨道上移动中\n（被自动清扫器抓取中仍保持计数，避免传感器控制清扫器时中途断电扔下物品）\n\n配合「精准拾蛋清扫器」使用时，无需复杂自动化电路，每次仅抓取 1 枚蛋并在送达后立即重新计数，可精准移走多余的蛋，同时完全不影响原版自动清扫器。"

@@ -4,14 +4,13 @@ using UnityEngine;
 namespace SmartCritterSensor
 {
     /// <summary>
-    /// 新建筑：精准拾蛋机械臂（PrecisionEggSweeper）。
-    /// 建筑基础参数与原版自动清扫器（SolidTransferArm）保持一致，仅抓取小动物蛋且每次严格搬运 1 枚。
+    /// 新建筑：精准拾蛋清扫器（PrecisionEggSweeper）。
+    /// 建筑基础参数与原版自动清扫器（SolidTransferArm）保持一致，采用牧场翠绿（Ranch Emerald）永久着色，
+    /// 仅抓取小动物蛋且每次严格搬运 1 枚。
     /// </summary>
     public sealed class PrecisionEggSweeperConfig : IBuildingConfig
     {
         public const string ID = "PrecisionEggSweeper";
-
-        internal static readonly Color32 EggSweeperTint = new Color32(255, 224, 155, 255);
 
         public override BuildingDef CreateBuildingDef()
         {
@@ -52,12 +51,13 @@ namespace SmartCritterSensor
         public override void DoPostConfigurePreview(BuildingDef def, GameObject go)
         {
             AddVisualizer(go, true);
-            ApplyTint(go);
+            AttachVisualTint(go);
         }
 
         public override void DoPostConfigureUnderConstruction(GameObject go)
         {
             AddVisualizer(go, false);
+            AttachVisualTint(go);
             go.GetComponent<Constructable>().requiredSkillPerk = Db.Get().SkillPerks.ConveyorBuild.Id;
         }
 
@@ -67,22 +67,37 @@ namespace SmartCritterSensor
             SolidTransferArm arm = go.AddOrGet<SolidTransferArm>();
             arm.pickupRange = 4;
             go.AddOrGet<PrecisionEggSweeper>();
+            AttachVisualTint(go);
             AddVisualizer(go, false);
-            ApplyTint(go);
         }
 
-        internal static void ApplyTint(GameObject go)
+        private static void AttachVisualTint(GameObject go)
         {
             if (go == null)
             {
                 return;
             }
 
-            KBatchedAnimController kbac = go.GetComponent<KBatchedAnimController>();
-            if (kbac != null)
+            go.AddOrGet<PrecisionEggSweeperVisualTint>();
+
+            KPrefabID kpid = go.GetComponent<KPrefabID>();
+            if (kpid != null)
             {
-                kbac.TintColour = EggSweeperTint;
+                kpid.instantiateFn -= OnVisualTintInstantiated;
+                kpid.instantiateFn += OnVisualTintInstantiated;
             }
+        }
+
+        private static void OnVisualTintInstantiated(GameObject go)
+        {
+            if (go == null)
+            {
+                return;
+            }
+
+            PrecisionEggSweeperVisualTint tint = go.AddOrGet<PrecisionEggSweeperVisualTint>();
+            tint.enabled = true;
+            tint.TryApplyAllTints();
         }
 
         private static void AddVisualizer(GameObject prefab, bool movable)

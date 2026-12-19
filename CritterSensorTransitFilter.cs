@@ -6,7 +6,7 @@ namespace SmartCritterSensor
 {
     /// <summary>
     /// 挂载在小动物传感器（LogicCritterCountSensor）上的扩展组件，保存「忽略处于运输状态」开关状态并支持复制设置。
-    /// 同时维护活跃传感器注册表，支持蛋入库或精准拾蛋机械臂送达后的零延迟重新计数。
+    /// 同时维护活跃传感器注册表，支持蛋入库或精准拾蛋清扫器送达后的零延迟重新计数。
     /// </summary>
     [SerializationConfig(MemberSerialization.OptIn)]
     public sealed class CritterSensorTransitFilter : KMonoBehaviour
@@ -134,7 +134,7 @@ namespace SmartCritterSensor
     /// 高效追踪并判定实体（蛋/小动物）当前是否处于已入轨/待发往轨道的运输状态：
     /// 1. 被运输装载器（SolidConduitInbox）存储等待发往轨道；
     /// 2. 正在固体运输轨道（SolidConduitFlow）上运输。
-    /// 注：被机械臂（SolidTransferArm）抓取中故意不忽略，以免传感器控制机械臂时在运送途中发红信号断电导致原地扔下物品。
+    /// 注：被自动清扫器（SolidTransferArm）抓取中故意不忽略，以免传感器控制清扫器时在运送途中发红信号断电导致原地扔下物品。
     /// </summary>
     public static class ConveyorTransitTracker
     {
@@ -176,7 +176,7 @@ namespace SmartCritterSensor
                 return false;
             }
 
-            // 1. 检查是否存储在运输装载器中（不忽略 SolidTransferArm 机械臂抓取中，避免传感器控制机械臂时中途断电扔下物品）
+            // 1. 检查是否存储在运输装载器中（不忽略 SolidTransferArm 自动清扫器抓取中，避免传感器控制清扫器时中途断电扔下物品）
             Storage storage = pickupable.storage;
             if (storage != null)
             {
